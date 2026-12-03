@@ -4,10 +4,8 @@
 using namespace geode::prelude;
 
 class $modify(FPSPauseLayer, PauseLayer) {
-    bool init(bool unfocused) {
-        if (!PauseLayer::init(unfocused)) {
-            return false;
-        }
+    void customSetup() {
+        PauseLayer::customSetup();
 
         auto menu = CCMenu::create();
         auto sprite = ButtonSprite::create(
@@ -23,8 +21,6 @@ class $modify(FPSPauseLayer, PauseLayer) {
         auto winSize = CCDirector::sharedDirector()->getWinSize();
         menu->setPosition({winSize.width - 35.f, winSize.height - 35.f});
         this->addChild(menu, 1000);
-
-        return true;
     }
 
     void onFrameCounter(CCObject*) {
