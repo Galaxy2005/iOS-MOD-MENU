@@ -17,4 +17,10 @@ if (NOT DEFINED ENV{GEODE_SDK})
 endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
+
+# GDR2 replay reader and the official legacy GDR1 -> GDR2 converter.
+CPMAddPackage("gh:maxnut/GDReplayFormat#gdr2")
+CPMAddPackage("gh:maxnut/GDR-converter#71104a9e0ae9bee19f3fc4b784303fc2929eab9d")
+target_link_libraries(${PROJECT_NAME} libGDR GDRconverter)
+
 setup_geode_mod(${PROJECT_NAME})
