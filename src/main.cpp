@@ -7,8 +7,11 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <fstream>
+#include <optional>
 #include <span>
+#include <string>
 #include <vector>
 
 using namespace geode::prelude;
@@ -49,7 +52,7 @@ geode::Result<std::vector<ReplayInput>> readReplay(asp::fs::Path const& path, do
     if (!file) return geode::Err("Could not read the selected macro.");
 
     std::vector<ReplayInput> inputs;
-    auto ext = path.extension().string();
+    auto ext = std::string(path.extension().value_or(""));
     std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
     if (ext == ".gdr2") {
