@@ -1,22 +1,44 @@
 #include <Geode/Geode.hpp>
-#include <Geode/modify/MenuLayer.hpp>
+#include <Geode/modify/PauseLayer.hpp>
 
 using namespace geode::prelude;
 
-// Example of modifying MenuLayer to show a notification when the game starts
-class $modify(MyMenuLayer, MenuLayer) {
-    bool init() {
-        if (!MenuLayer::init()) {
+class $modify(FPSPauseLayer, PauseLayer) {
+    bool init(bool unfocused) {
+        if (!PauseLayer::init(unfocused)) {
             return false;
         }
 
-        // Display a popup/notification on the main menu
-        FLAlertLayer::create(
-            "iOS Mod Menu",
-            "Hello <cG>Galaxy2005</c>! Your Geode v6 mod is working successfully!",
-            "OK"
-        )->show();
+        auto menu = CCMenu::create();
+        auto sprite = ButtonSprite::create(
+            "FPS", "goldFont.fnt", "GJ_button_01.png", 0.6f
+        );
+        auto button = CCMenuItemSpriteExtra::create(
+            sprite, this, menu_selector(FPSPauseLayer::onFrameCounter)
+        );
+
+        button->setID("frame-counter-button"_spr);
+        menu->addChild(button);
+
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
+        menu->setPosition({winSize.width - 35.f, winSize.height - 35.f});
+        this->addChild(menu, 1000);
 
         return true;
+    }
+
+    void onFrameCounter(CCObject*) {
+        createQuickPopup(
+            "Frame Counter",
+            "Choose whether to show the FPS counter.",
+            "Enable",
+            "Disable",
+            280.f,
+            [](FLAlertLayer*, bool disable) {
+                CCDirector::sharedDirector()->toggleShowFPS(
+                    !disable, "chatFont.fnt", {0.f, 0.f}
+                );
+            }
+        );
     }
 };
